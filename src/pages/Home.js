@@ -1,19 +1,16 @@
 import About from "../components/About/about";
 import Contact from "../components/Contact/contact";
-import Footer from "../components/Footer/footer";
 import Intro from "../components/Intro/intro";
-import Navbar from "../components/NavBar/navbar";
 import Services from "../components/Services/services";
 
+// The current sections stay until the new Home page is built.
 function Home() {
   return (
     <>
-      <Navbar />
       <Intro />
       <About />
       <Services />
       <Contact />
-      <Footer />
     </>
   );
 }

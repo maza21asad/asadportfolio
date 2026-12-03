@@ -1,28 +1,17 @@
 import { Link } from "react-router-dom";
+import PageStub from "../components/PageStub/pagestub";
 
 function NotFound() {
   return (
-    <main
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: "1rem",
-        padding: "2rem",
-        textAlign: "center",
-      }}
+    <PageStub
+      eyebrow="404"
+      title="Page not found"
+      note="The page you are looking for does not exist."
     >
-      <h1>Page not found</h1>
-      <p>The page you are looking for does not exist.</p>
-      <Link
-        to="/"
-        style={{ color: "var(--text_theme_color)", fontWeight: 600 }}
-      >
+      <Link to="/" className="stub-link">
         Back to Home
       </Link>
-    </main>
+    </PageStub>
   );
 }
 

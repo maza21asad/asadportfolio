@@ -27,4 +27,4 @@ The site opens at http://localhost:3000.
 
 ## Tech
 
-React 18, React Router, react-scroll, EmailJS (contact form), plain CSS.
+React 18, React Router, EmailJS (contact form), plain CSS.

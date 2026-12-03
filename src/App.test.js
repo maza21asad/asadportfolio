@@ -1,21 +1,47 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import App from "./App";
 
-test("home page shows the owner's name", () => {
-  render(
-    <MemoryRouter initialEntries={["/"]}>
+function renderAt(path) {
+  return render(
+    <MemoryRouter
+      initialEntries={[path]}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
       <App />
     </MemoryRouter>
   );
+}
+
+test("home page shows the owner's name", () => {
+  renderAt("/");
   expect(screen.getAllByText(/Mohammed Asaduzzaman Asad/i).length).toBeGreaterThan(0);
 });
 
 test("unknown pages show a not-found message", () => {
-  render(
-    <MemoryRouter initialEntries={["/does-not-exist"]}>
-      <App />
-    </MemoryRouter>
-  );
+  renderAt("/does-not-exist");
   expect(screen.getByText(/page not found/i)).toBeInTheDocument();
+});
+
+test("the Activities dropdown lists the four sublinks", () => {
+  renderAt("/");
+  fireEvent.click(screen.getByRole("button", { name: /activities/i }));
+  const nav = screen.getByRole("navigation", { name: "Main" });
+  ["Events", "Running", "Certificates", "Photography"].forEach((name) => {
+    expect(within(nav).getByRole("link", { name })).toBeInTheDocument();
+  });
+});
+
+test("each activities page opens at its own address", () => {
+  renderAt("/activities/running");
+  expect(screen.getByRole("heading", { level: 1, name: /running/i })).toBeInTheDocument();
+});
+
+test("the theme button switches between dark and light", () => {
+  document.documentElement.setAttribute("data-theme", "dark");
+  renderAt("/");
+  fireEvent.click(screen.getByRole("button", { name: /switch to light theme/i }));
+  expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+  fireEvent.click(screen.getByRole("button", { name: /switch to dark theme/i }));
+  expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
 });
