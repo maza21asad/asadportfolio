@@ -1,85 +1,95 @@
+import { useState } from "react";
 import "./about.css";
 
-function About() {
-  function openTab(e, tabname) {
-    var tablinks = document.getElementsByClassName("tab-links");
-    var tabcontents = document.getElementsByClassName("tab-contents");
+const TABS = [
+  { id: "education", label: "Education" },
+  { id: "experience", label: "Experience" },
+  { id: "volunteering", label: "Volunteering" },
+  { id: "sports", label: "Sports" },
+];
 
-    for (let tablink of tablinks) {
-      tablink.classList.remove("active-link");
-    }
-    for (let tabcontent of tabcontents) {
-      tabcontent.classList.remove("active-tab");
-    }
-    e.currentTarget.classList.add("active-link");
-    var tabContent = document.getElementById(tabname);
-    if (tabContent) {
-      tabContent.classList.add("active-tab");
-    }
-  }
+function About() {
+  const [activeTab, setActiveTab] = useState("education");
+
+  const panelClass = (id) =>
+    "tab-contents" + (activeTab === id ? " active-tab" : "");
 
   return (
     <section id="about">
       <span className="aboutTitle">About Me </span>
       <span className="aboutDesc">
-        I am passionate Software Engineer with experience in Web development and
-        Android application development.
+        I am a passionate software engineer with experience in web development
+        and Android application development.
       </span>
-      <div className="tabs">
-        <p
-          className="tab-links active-link"
-          onClick={(e) => openTab(e, "education")}
-        >
-          Education
-        </p>
-        <p className="tab-links" onClick={(e) => openTab(e, "experience")}>
-          Experiences
-        </p>
-        <p className="tab-links" onClick={(e) => openTab(e, "volunteering")}>
-          Volunteering
-        </p>
-        <p className="tab-links" onClick={(e) => openTab(e, "sports")}>
-          Sports
-        </p>
+      <div className="tabs" role="tablist">
+        {TABS.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab.id}
+            className={
+              "tab-links" + (activeTab === tab.id ? " active-link" : "")
+            }
+            onClick={() => setActiveTab(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
       {/* ---------------Education---------------- */}
-      <div className="tab-contents active-tab" id="education">
+      <div className={panelClass("education")} id="education">
         <ul>
           <li>
             <span>Bachelor of Engineering in Software Engineering</span>
             <br />
-            Xiamen University Malaysia <tr /> [Sepang, Selangor, Malaysia]{" "}
-            <br /> February 2018 - September 2023
+            Xiamen University Malaysia
+            <br />
+            [Sepang, Selangor, Malaysia]
+            <br />
+            February 2018 - September 2023
           </li>
           <li>
-            <span>Higher Secondary Certificate(HSC)</span>
+            <span>Higher Secondary Certificate (HSC)</span>
             <br />
-            Chattogram Biggan Collage <tr /> [Chattogram, Bangladesh] <br />{" "}
+            Chattogram Biggan College
+            <br />
+            [Chattogram, Bangladesh]
+            <br />
             2016
           </li>
           <li>
-            <span>Secondary School Certificate(SSC)</span>
+            <span>Secondary School Certificate (SSC)</span>
             <br />
-            Mirza Ahmed Ispahani Smrity Biddalaya <tr /> [Chattogram,
-            Bangladesh] <br /> 2014
+            Mirza Ahmed Ispahani Smrity Biddalaya
+            <br />
+            [Chattogram, Bangladesh]
+            <br />
+            2014
           </li>
           <li>
-            <span>Junior School Certificate(JSC)</span>
+            <span>Junior School Certificate (JSC)</span>
             <br />
-            Mirza Ahmed Ispahani Smrity Biddalaya <tr /> [Chattogram,
-            Bangladesh] <br /> 2011
+            Mirza Ahmed Ispahani Smrity Biddalaya
+            <br />
+            [Chattogram, Bangladesh]
+            <br />
+            2011
           </li>
         </ul>
       </div>
-      {/* ----------------Experinces----------------- */}
-      <div className="tab-contents" id="experience">
+      {/* ----------------Experience----------------- */}
+      <div className={panelClass("experience")} id="experience">
         <ul>
           <li>
             <span>Software Engineer Intern</span>
             <br />
-            Ronas Netwoork & Services <tr /> [Cyberjaya, Malaysia]
+            Ronas Network &amp; Services
             <br />
-            February 2023 - June 2023 (5 months) <br />
+            [Cyberjaya, Malaysia]
+            <br />
+            February 2023 - June 2023 (5 months)
+            <br />
             <ul>
               <li>
                 Assisted in website development enabling video conversations
@@ -112,13 +122,14 @@ function About() {
         </ul>
       </div>
       {/* ---------------Volunteering------------------ */}
-      <div className="tab-contents" id="volunteering">
+      <div className={panelClass("volunteering")} id="volunteering">
         <ul>
           <li>
-            <span>Assistance Volunteer</span> <br />
+            <span>Assistance Volunteer</span>
+            <br />
             Standard Chartered
-            <tr />
-            30 September 2023 & 1 October 2023
+            <br />
+            30 September 2023 &amp; 1 October 2023
             <br />I proudly volunteered at the Kuala Lumpur Standard Chartered
             Marathon 2023, representing Xiamen University Malaysia. Assisted in
             orchestrating a seamless event, enhancing community engagement, and
@@ -132,9 +143,10 @@ function About() {
             </span>
             <br />
             Xiamen University Malaysia Student Council
-            <tr />
-            November 2019 - December 2019 <br />
-            As the Voting Administrator Leader. I was responsible for ensuring a
+            <br />
+            November 2019 - December 2019
+            <br />
+            As the Voting Administrator Leader, I was responsible for ensuring a
             fair, transparent, and efficient electoral process. I led a team to
             manage all aspects of the election, from voter registration to
             ballot counting, aiming to uphold democracy and ensure every
@@ -145,10 +157,10 @@ function About() {
         </ul>
       </div>
       {/* ---------------Sports------------------ */}
-      <div className="tab-contents" id="sports">
+      <div className={panelClass("sports")} id="sports">
         <ul>
           <li>
-            <span>Outdoor:</span> Cricket, Football, Track and Field, Batminton,
+            <span>Outdoor:</span> Cricket, Football, Track and Field, Badminton,
             Dodgeball.{" "}
           </li>
           <li>

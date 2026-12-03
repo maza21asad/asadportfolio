@@ -7,7 +7,7 @@ import MobMenu from "../../assets/menu.png";
 
 const Navbar = () => {
   const [showMenu, setShowMenu] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(false); // darkMode
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
     document.querySelector("body").setAttribute("data-theme", "dark");
@@ -20,22 +20,26 @@ const Navbar = () => {
     setIsDarkMode(!isDarkMode);
   };
 
+  const goToContact = () => {
+    document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+  };
+
+  const themeTitle = isDarkMode ? "Change to Light Mode" : "Change to Dark Mode";
+
   return (
     <nav className="navbar">
       {/* -----------------Desktop Navbar--------------- */}
       <Link to="intro" smooth offset={-100} duration={500}>
-        {" "}
-        <img src={logo} alt="Logo" className="logo" />{" "}
+        <img src={logo} alt="Logo" className="logo" />
       </Link>
       <div className="desktopMenu">
         <Link
           activeClass="active"
           to="intro"
           smooth
-          // spy
           offset={-100}
           duration={500}
-          class="desktopMenuListItem"
+          className="desktopMenuListItem"
         >
           Home
         </Link>
@@ -43,47 +47,27 @@ const Navbar = () => {
           activeClass="active"
           to="about"
           smooth
-          // spy
           offset={-50}
           duration={500}
-          class="desktopMenuListItem"
+          className="desktopMenuListItem"
         >
           About
         </Link>
-        {/* <Link
-          activeClass="active"
-          to="works"
-          smooth
-          // spy
-          offset={-100}
-          duration={500}
-          class="desktopMenuListItem"
-        >
-          Projects
-        </Link> */}
         <Link
           activeClass="active"
           to="service"
           smooth
-          // spy
           offset={-100}
           duration={500}
-          class="desktopMenuListItem"
+          className="desktopMenuListItem"
         >
           My Service
         </Link>
       </div>
 
       <div className="contact-DarkMode-container">
-        <button
-          className="desktopMenuBtn"
-          onClick={() => {
-            document
-              .getElementById("contact")
-              .scrollIntoView({ behavior: "smooth", duration: "500" });
-          }}
-        >
-          <img src={contactImg} alt="Contact Me" className="desktopMenuImg" />{" "}
+        <button className="desktopMenuBtn" onClick={goToContact}>
+          <img src={contactImg} alt="" className="desktopMenuImg" />
           CONTACT ME
         </button>
 
@@ -92,26 +76,28 @@ const Navbar = () => {
           <input
             className="dark_mode_input"
             type="checkbox"
-            id="darkmode-toggle"
+            id="darkmode-toggle-desktop"
             onChange={toggleTheme}
             checked={isDarkMode}
           />
           <label
             className="dark_mode_label"
-            for="darkmode-toggle"
-            title={isDarkMode ? "Change to Light Mode" : "Change to Dark Mode"}
+            htmlFor="darkmode-toggle-desktop"
+            title={themeTitle}
           ></label>
         </div>
       </div>
 
       {/* ----------------Mobile Navbar--------------- */}
-      <img
-        src={MobMenu}
-        style={{ background: "#627a84" }}
-        alt="Menu"
-        className="mobMenu"
+      <button
+        type="button"
+        className="mobMenuBtn"
+        aria-label="Open menu"
+        aria-expanded={showMenu}
         onClick={() => setShowMenu(!showMenu)}
-      />
+      >
+        <img src={MobMenu} alt="" className="mobMenu" />
+      </button>
       <div className="navMenu" style={{ display: showMenu ? "flex" : "none" }}>
         <Link
           activeClass="active"
@@ -119,7 +105,7 @@ const Navbar = () => {
           smooth
           offset={-100}
           duration={500}
-          class="listItem"
+          className="listItem"
           onClick={() => setShowMenu(false)}
         >
           Home
@@ -130,29 +116,18 @@ const Navbar = () => {
           smooth
           offset={-50}
           duration={500}
-          class="listItem"
+          className="listItem"
           onClick={() => setShowMenu(false)}
         >
           About
         </Link>
-        {/* <Link
-          activeClass="active"
-          to="works"
-          smooth
-          offset={-100}
-          duration={500}
-          class="listItem"
-          onClick={() => setShowMenu(false)}
-        >
-          Projects
-        </Link> */}
         <Link
           activeClass="active"
           to="service"
           smooth
           offset={-100}
           duration={500}
-          class="listItem"
+          className="listItem"
           onClick={() => setShowMenu(false)}
         >
           My Service
@@ -163,7 +138,7 @@ const Navbar = () => {
           smooth
           offset={-100}
           duration={500}
-          class="listItem"
+          className="listItem"
           onClick={() => setShowMenu(false)}
         >
           Contact
@@ -174,17 +149,16 @@ const Navbar = () => {
           <input
             className="dark_mode_input"
             type="checkbox"
-            id="darkmode-toggle"
+            id="darkmode-toggle-mobile"
             onChange={toggleTheme}
             checked={isDarkMode}
           />
           <label
             className="dark_mode_label"
-            for="darkmode-toggle"
-            title={isDarkMode ? "Change to Light Mode" : "Change to Dark Mode"}
+            htmlFor="darkmode-toggle-mobile"
+            title={themeTitle}
           ></label>
         </div>
-        {/* --------------- */}
       </div>
     </nav>
   );

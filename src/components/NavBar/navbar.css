@@ -147,11 +147,19 @@
 /* --------------- */
 
 /*----------- mobile------------- */
-.mobMenu {
+.mobMenuBtn {
     display: none;
+    background: #627a84;
+    border: none;
+    border-radius: 0.15rem;
+    padding: 0;
+    cursor: pointer;
+}
+
+.mobMenu {
+    display: block;
     object-fit: cover;
     height: 1.8rem;
-    border-radius: 0.15rem;
 }
 
 .navMenu {
@@ -176,7 +184,7 @@
 }
 
 @media screen and (max-width: 720px) {
-    .mobMenu {
+    .mobMenuBtn {
         display: flex;
     }
     .desktopMenu {

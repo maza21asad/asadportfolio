@@ -4,7 +4,7 @@ import "./footer.css";
 function Footer() {
   return (
     <footer className="footer">
-      All rights reserved © 2024 Mohammed Asaduzzaman Asad.
+      All rights reserved © {new Date().getFullYear()} Mohammed Asaduzzaman Asad.
       <br />
       Contact via{" "}
       <a href="mailto:maza21asad@gmail.com" className="gmail">

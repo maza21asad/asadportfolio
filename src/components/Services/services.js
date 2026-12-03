@@ -16,18 +16,18 @@ function Services() {
     <section id="service">
       <span className="serviceTitle">What I do </span>
       <span className="serviceDesc">
-        I am passionate Software Engineer with experience in Web development and
-        Android application development. I have a strong understanding of
-        frontend development and proficient in HTML, CSS and JavaScript.
-        Typscript and Tailwind CSS is my current learning materials. Also
-        proficient with C++ and Java for the Android application development.
-        Morover, I have a basic knowledge of python.{" "}
+        I am a passionate software engineer with experience in web development
+        and Android application development. I have a strong understanding of
+        frontend development and am proficient in HTML, CSS and JavaScript.
+        TypeScript and Tailwind CSS are what I am currently learning. I am also
+        proficient in C++ and Java for Android application development.
+        Moreover, I have a basic knowledge of Python.{" "}
       </span>
       <div className="serviceBars">
         <div className="devBar">
           <img src={WebDev} alt="WebDev" className="devBarImg" />
           <div className="devBarText">
-            <h2>Wed development</h2>
+            <h2>Web development</h2>
             <p>
               Skill: HTML, CSS, Tailwind, JavaScript, TypeScript, Java, Python
             </p>

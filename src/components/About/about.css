@@ -33,6 +33,11 @@
     font-weight: 500;
     cursor: pointer;
     position: relative;
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font-family: inherit;
 }
 .tab-links::after {
     content: "";

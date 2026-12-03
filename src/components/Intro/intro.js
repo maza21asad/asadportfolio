@@ -2,9 +2,12 @@ import React from "react";
 import "./intro.css";
 import bgImg from "../../assets/Asad.png";
 import hireMe from "../../assets/hire-me.png";
-import { Link } from "react-scroll";
 
 function Intro() {
+  const goToContact = () => {
+    document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <section id="intro">
       <div className="introContent">
@@ -17,21 +20,16 @@ function Intro() {
           I'm a recent graduate with a Bachelor of Engineering in Software
           Engineering from Xiamen University Malaysia.
         </p>
-        <Link>
-          <button
-            className="hireMeBtn"
-            onClick={() => {
-              document
-                .getElementById("contact")
-                .scrollIntoView({ behavior: "smooth", duration: "500" });
-            }}
-          >
-            <img src={hireMe} alt="Hire me" className="hireMe" />
-            Hire Me
-          </button>
-        </Link>
+        <button className="hireMeBtn" onClick={goToContact}>
+          <img src={hireMe} alt="" className="hireMe" />
+          Hire Me
+        </button>
       </div>
-      <img src={bgImg} alt="bgImg" className="bgImg"></img>
+      <img
+        src={bgImg}
+        alt="Portrait of Mohammed Asaduzzaman Asad"
+        className="bgImg"
+      />
     </section>
   );
 }

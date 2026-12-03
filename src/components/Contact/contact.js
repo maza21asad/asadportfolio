@@ -32,7 +32,7 @@ function Contact() {
     const nameInput = form.current["from_name"].value;
     const emailInput = form.current["your_email"].value;
     const messageInput = form.current["message"].value;
-    setIsFormValid(nameInput && emailInput && messageInput);
+    setIsFormValid(Boolean(nameInput && emailInput && messageInput));
   };
 
   return (
@@ -41,7 +41,6 @@ function Contact() {
       <span className="contactDesc">
         Fill out the form below to discuss any work opportunities.
       </span>
-      <img src="" alt="" className="letsConnectImg" />
       <form className="contactForm" ref={form} onSubmit={sendEmail}>
         <input
           type="text"
@@ -79,17 +78,17 @@ function Contact() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img src={LinkedIn} alt="LinkedIn" class="link" />
+          <img src={LinkedIn} alt="LinkedIn" className="link" />
         </a>
         <a
           href="https://github.com/maza21asad"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img src={Github} alt="Github" class="link" />
+          <img src={Github} alt="Github" className="link" />
         </a>
         <a href="mailto:maza21asad@gmail.com">
-          <img src={Gmail} alt="Gmail" class="link" />
+          <img src={Gmail} alt="Gmail" className="link" />
         </a>
       </div>
     </section>

@@ -1,4 +1,4 @@
-/* ------  ------ */
+/* ------ Theme colours (light is the default, dark is set by data-theme) ------ */
 :root {
     --body_background: white;
     --body_color: black;
@@ -6,17 +6,16 @@
     --button_color: #d1d1cf;
     --container_color: #d1d1cf;
     --text_theme_color: #627a84;
-  }
-  
-  [data-theme="dark"] {
+}
+
+[data-theme="dark"] {
     --body_background: rgb(30, 30, 30);
     --body_color: white;
     --link_color: cyan;
     --button_color: white;
     --container_color: rgb(40, 40, 40);
     --text_theme_color: #b5c8d1;
-  }
-  /* ------  ------ */
+}
 
 * {
     margin: 0;
@@ -32,10 +31,6 @@ body {
     color: var(--body_color);
     overflow: hidden;
     overflow-y: scroll;
-}
-
-App-link {
-    color: var(--link_color);
 }
 
 * button {
