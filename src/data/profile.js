@@ -147,6 +147,16 @@ export const EDUCATION = [
     title: "Higher Secondary Certificate",
     text: "Chattogram Biggan College, Chattogram.",
   },
+  {
+    when: "2014",
+    title: "Secondary School Certificate",
+    text: "Mirza Ahmed Ispahani Smrity Biddalaya, Chattogram.",
+  },
+  {
+    when: "2011",
+    title: "Junior School Certificate",
+    text: "Mirza Ahmed Ispahani Smrity Biddalaya, Chattogram.",
+  },
 ];
 
 export const CERTIFICATION =

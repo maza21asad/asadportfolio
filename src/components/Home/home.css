@@ -133,3 +133,4 @@
   .hm-rise, .hm-hero-visual, .hm-track, .hm-play-btn::after { animation: none; }
   .hm-reveal { opacity: 1; transform: none; transition: none; }
 }
+.hm-cover-img { display: block; width: 100%; height: 180px; object-fit: cover; }

@@ -63,5 +63,18 @@ export const QUERIES = {
     '*[_type == "certificate"] | order(date desc) {_id, title, issuer, date, "fileUrl": file.asset->url, "fileType": file.asset->mimeType}',
   photos:
     '*[_type == "photo"] | order(date desc, _createdAt desc) {_id, title, caption, "url": image.asset->url, "alt": image.alt}',
+  projects:
+    '*[_type == "project"] | order(order asc, _createdAt desc) {_id, title, category, description, tags, link, "coverUrl": cover.asset->url, "coverAlt": cover.alt}',
+  featuredProjects:
+    '*[_type == "project" && featured == true] | order(order asc, _createdAt desc) [0...4] {_id, title, category, description, tags, link, "coverUrl": cover.asset->url, "coverAlt": cover.alt}',
   settings: '*[_type == "siteSettings"][0]{stravaUrl}',
 };
+
+// Gives a project without a cover picture its two-letter badge and colour mix.
+export function projectBadge(title) {
+  const words = (title || "?").split(/\s+/).filter(Boolean);
+  const initials = (words[0][0] + (words[1] ? words[1][0] : words[0][1] || "")).toUpperCase();
+  let sum = 0;
+  for (const ch of title || "") sum += ch.charCodeAt(0);
+  return { initials, mix: 35 + (sum % 40) };
+}

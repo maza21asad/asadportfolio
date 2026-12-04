@@ -9,7 +9,7 @@ function Timeline({ items }) {
     <ol className="in-timeline">
       {items.map((e) => (
         <li key={e.title + e.when}>
-          <span className="in-meta">{e.when}</span>
+          {e.when && <span className="in-meta">{e.when}</span>}
           <h3>{e.title}</h3>
           <p>{e.text}</p>
         </li>

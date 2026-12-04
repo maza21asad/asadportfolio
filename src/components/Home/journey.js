@@ -10,7 +10,7 @@ function Timeline({ title, items }) {
       <ol className="hm-timeline">
         {items.map((e, i) => (
           <Reveal as="li" key={e.title + e.when} delay={i * 0.07}>
-            <span className="hm-when">{e.when}</span>
+            {e.when && <span className="hm-when">{e.when}</span>}
             <h4>{e.title}</h4>
             <p>{e.text}</p>
           </Reveal>
