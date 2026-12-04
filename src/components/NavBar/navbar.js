@@ -106,11 +106,6 @@ const Navbar = () => {
                 ))}
               </ul>
             </li>
-            <li>
-              <NavLink to="/contact" className={linkClass}>
-                Contact
-              </NavLink>
-            </li>
           </ul>
         </nav>
 
