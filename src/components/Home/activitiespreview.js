@@ -2,8 +2,12 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ACTIVITY_TILES, SAMPLE_RESULTS } from "../../data/profile";
 import { Reveal, SectionHead } from "./shared";
+import { QUERIES, formatDate, useSanity } from "../../lib/sanity";
 
 function ActivitiesPreview() {
+  const runs = useSanity(QUERIES.latestRuns);
+  const real = runs.status === "ready" && runs.data && runs.data.length > 0;
+  const hide = runs.status === "ready" && !real;
   return (
     <section className="hm-section hm-alt">
       <div className="hm-wrap">
@@ -26,19 +30,35 @@ function ActivitiesPreview() {
           ))}
         </div>
 
-        <h3 className="hm-sub">Latest running results</h3>
-        <div className="hm-grid hm-grid-3">
-          {SAMPLE_RESULTS.map((text, i) => (
-            <Reveal key={i} delay={i * 0.08}>
-              <article className="hm-card hm-result">
-                <span className="hm-badge">Sample entry</span>
-                <h4>Race name</h4>
-                <p>{text}</p>
-                <div className="hm-cert">Certificate · Result link</div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        {!hide && (
+          <>
+            <h3 className="hm-sub">Latest running results</h3>
+            <div className="hm-grid hm-grid-3">
+              {real
+                ? runs.data.map((r, i) => (
+                    <Reveal key={r._id} delay={i * 0.08}>
+                      <article className="hm-card hm-result">
+                        <span className="hm-when">
+                          {[formatDate(r.date), r.distance].filter(Boolean).join(" · ")}
+                        </span>
+                        <h4>{r.title}</h4>
+                        {r.description && <p>{r.description}</p>}
+                      </article>
+                    </Reveal>
+                  ))
+                : SAMPLE_RESULTS.map((text, i) => (
+                    <Reveal key={i} delay={i * 0.08}>
+                      <article className="hm-card hm-result">
+                        <span className="hm-badge">Sample entry</span>
+                        <h4>Race name</h4>
+                        <p>{text}</p>
+                        <div className="hm-cert">Certificate · Result link</div>
+                      </article>
+                    </Reveal>
+                  ))}
+            </div>
+          </>
+        )}
         <Reveal className="hm-center">
           <Link to="/activities/running" className="hm-btn">
             See all results

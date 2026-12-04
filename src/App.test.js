@@ -46,6 +46,28 @@ test("each activities page opens at its own address", () => {
   expect(screen.getByRole("heading", { level: 1, name: /running/i })).toBeInTheDocument();
 });
 
+test("projects page filters by category", () => {
+  renderAt("/projects");
+  expect(screen.getByText("Food Recognition App")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Web" }));
+  expect(screen.queryByText("Food Recognition App")).not.toBeInTheDocument();
+  expect(screen.getByText("Asad Portfolio")).toBeInTheDocument();
+});
+
+test("contact page has the form and a disabled send button", () => {
+  renderAt("/contact");
+  expect(screen.getByLabelText(/your message/i)).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /send message/i })).toBeDisabled();
+});
+
+test("about and every activities page open", () => {
+  ["/about", "/activities", "/activities/events", "/activities/certificates", "/activities/photography"].forEach((path) => {
+    const { unmount } = renderAt(path);
+    expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
+    unmount();
+  });
+});
+
 test("the theme button switches between dark and light", () => {
   document.documentElement.setAttribute("data-theme", "dark");
   renderAt("/");
