@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 const STORAGE_KEY = "asad-theme";
 
 // The page script in public/index.html already picked the first theme
-// (saved choice, otherwise the device setting) before React started.
+// (saved choice, otherwise dark) before React started.
 function readTheme() {
   return document.documentElement.getAttribute("data-theme") === "light"
     ? "light"

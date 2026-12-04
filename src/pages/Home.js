@@ -1,16 +1,25 @@
-import About from "../components/About/about";
-import Contact from "../components/Contact/contact";
-import Intro from "../components/Intro/intro";
-import Services from "../components/Services/services";
+import ActivitiesPreview from "../components/Home/activitiespreview";
+import ContactCta from "../components/Home/contactcta";
+import FeaturedProjects from "../components/Home/featuredprojects";
+import Hero from "../components/Home/hero";
+import Journey from "../components/Home/journey";
+import Marquee from "../components/Home/marquee";
+import AboutTeaser from "../components/Home/aboutteaser";
+import Stats from "../components/Home/stats";
+import WhatIDo from "../components/Home/whatido";
 
-// The current sections stay until the new Home page is built.
 function Home() {
   return (
     <>
-      <Intro />
-      <About />
-      <Services />
-      <Contact />
+      <Hero />
+      <Marquee />
+      <AboutTeaser />
+      <WhatIDo />
+      <Stats />
+      <FeaturedProjects />
+      <ActivitiesPreview />
+      <Journey />
+      <ContactCta />
     </>
   );
 }

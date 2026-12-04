@@ -18,6 +18,15 @@ test("home page shows the owner's name", () => {
   expect(screen.getAllByText(/Mohammed Asaduzzaman Asad/i).length).toBeGreaterThan(0);
 });
 
+test("home page shows the hero headline and every section link", () => {
+  renderAt("/");
+  expect(screen.getByRole("heading", { level: 1, name: /i make games/i })).toBeInTheDocument();
+  ["Explore all projects", "See all activities", "Read the full story", "More about me"].forEach((name) => {
+    expect(screen.getByRole("link", { name: new RegExp(name, "i") })).toBeInTheDocument();
+  });
+  expect(screen.getByText("15+")).toBeInTheDocument();
+});
+
 test("unknown pages show a not-found message", () => {
   renderAt("/does-not-exist");
   expect(screen.getByText(/page not found/i)).toBeInTheDocument();
