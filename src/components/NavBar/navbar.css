@@ -1,215 +1,244 @@
-.navbar {
-    background: var(--body_background);
-    height: 4rem;
-    width: 100vw;
-    max-width: 75rem;
-    margin: 0 auto;
-    padding: 1rem 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.site-header {
     position: sticky;
     top: 0;
-    z-index: 3;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
 }
 
-.logo {
-    object-fit: cover;
-    height: 3rem;
-    width: 3rem;
-}
-
-.contact-DarkMode-container {
+.nav-inner {
+    width: 100%;
+    max-width: 78rem;
+    min-height: 4rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
 }
 
-.desktopMenuBtn {
-    background: var(--button_color);
-    color: black;
-    border: none;
+.brand {
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 0 0.8rem;
-    border-radius: 2rem;
-} 
-
-.desktopMenuBtn:hover {
-    background: #627a84;
-    cursor: pointer;
-    color: white;
+    gap: 0.7rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--fg);
 }
 
-.desktopMenuImg {
+.brand-logo {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
     object-fit: cover;
-    height: 1rem;
-    width: 1rem;
-    margin: 0.5rem;
 }
 
-.desktopMenuListItem {
-    margin: 1.5rem;
-    cursor: pointer;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    font-weight: bold;
-}
-
-.desktopMenuListItem:hover {
-    color: #627a84;
-    padding-bottom: 0.5rem;
-    border-bottom: 3px solid #627a84;
-} 
-
-.active {
-    background: #627a84;
-    padding: .5rem;
-    margin: 1.5rem;
-    cursor: pointer;
-} 
-
-.active:hover {
-    cursor: pointer;
-    color: white;
-}
-
-/* ----------- Dark Mode ------------ */
-.dark_mode {
-    margin-top: -20px;
-    margin-left: 10px;
-}
-
-.dark_mode_label {
-    object-fit: cover;
-    width: 21px;
-    height: 35px; 
-    position: relative;
-    display: block;
-    background: #ebebeb;
-    border-radius: 200px;
-    box-shadow: inset 0px 5px 15px rgba(0, 0, 0, 0.4),
-        inset 0px -5px 15px rgba(255, 255, 255, 0.4);
-    cursor: pointer;
-    transition: 0.3s;
-}
-.dark_mode_label:after {
-    content: "";
-    width: 15px;
-    height: 15px;
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    background: linear-gradient(180deg, #627a84, #627a84);
-    border-radius: 180px;
-    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
-    transition: 0.3s;
-}
-.dark_mode_input {
-    width: 0;
-    height: 0;
-    visibility: hidden;
-}
-.dark_mode_input:checked + .dark_mode_label {
-    background: #242424;
-}
-.dark_mode_input:checked + .dark_mode_label:after {
-    top: calc(100% - 18px);
-    background: linear-gradient(180deg, #777, #3a3a3a);
-}
-.dark_mode_label:active:after {
-    width: 15px;
-}
-
-.dark_mode_label svg {
-    position: absolute;
-    width: 20px;
-    top: 5px;
-    z-index: 100;
-}
-.dark_mode_label svg.sun {
-    left: 5px;
-    fill: #fff;
-    transition: 0.3s;
-}
-.dark_mode_label svg.moon {
-    left: 40px;
-    fill: #7e7e7e;
-    transition: 0.3s;
-}
-.dark_mode_input:checked + .dark_mode_label svg.sun {
-    fill: #7e7e7e;
-}
-.dark_mode_input:checked + .dark_mode_label svg.moon {
-    fill: white;
-}
-/* --------------- */
-
-/*----------- mobile------------- */
-.mobMenu {
-    display: none;
-    object-fit: cover;
-    height: 1.8rem;
-    border-radius: 0.15rem;
-}
-
-.navMenu {
-    position: absolute;
-    top: 4rem;
-    right: 0.3rem;
-    z-index: 2;
+/* ----------- Menu ------------ */
+.nav-list {
+    list-style: none;
     display: flex;
-    flex-direction: column;
-    padding: 0.5rem;
-    height: fit-content;
-    min-width: 75%;
-    background: rgb(40, 40, 40);
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 0.9rem;
+    border: none;
     border-radius: 0.5rem;
+    font-family: var(--display);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg);
+    cursor: pointer;
+    transition: color 0.2s ease;
 }
 
-.listItem {
-    color: white;
-    padding: 0.5rem 3rem;
-    margin: 0.25rem;
-    background: rgb(30, 30, 30);
+.nav-link:hover,
+.nav-link.is-active {
+    color: var(--accent);
 }
 
-@media screen and (max-width: 720px) {
-    .mobMenu {
-        display: flex;
+.caret {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.25s ease;
+}
+
+.has-sub.open .caret {
+    transform: rotate(-135deg) translateY(-2px);
+}
+
+/* ----------- Dropdown ------------ */
+.has-sub {
+    position: relative;
+}
+
+.submenu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    min-width: 13rem;
+    list-style: none;
+    padding: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.5rem);
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+}
+
+/* keeps the dropdown open while the mouse crosses the small gap */
+.submenu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -0.5rem;
+    height: 0.5rem;
+}
+
+.has-sub:hover .submenu,
+.has-sub.open .submenu,
+.has-sub:focus-within .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.submenu .nav-link {
+    display: flex;
+    width: 100%;
+    letter-spacing: 0.08em;
+}
+
+/* ----------- Right side ------------ */
+.nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.nav-cta {
+    padding: 0.7rem 1.25rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--display);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: transform 0.25s ease;
+}
+
+.nav-cta:hover {
+    transform: translateY(-2px);
+}
+
+.icon-btn {
+    width: 2.6rem;
+    height: 2.6rem;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--fg);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.icon-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.icon-btn svg {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.burger {
+    display: none;
+}
+
+/*----------- Phone ------------- */
+@media screen and (max-width: 860px) {
+    .burger {
+        display: inline-grid;
     }
-    .desktopMenu {
-        display: none;
-    }
-    .desktopMenuBtn {
-        display: none;
-    }
-    .contact-DarkMode-container {
+
+    .nav-cta {
         display: none;
     }
 
-    /* ---------- */
-    .dark_mode2 {
-        display: flex;
-        align-items: center;
+    .nav-menu {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        padding: 0.75rem 1.25rem 1.25rem;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .nav-menu.open {
+        display: block;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .nav-link {
+        width: 100%;
         justify-content: space-between;
-        padding: 0.5rem 1rem;
+        padding: 0.95rem 0.25rem;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
     }
-    .dark_mode_label {
-        width: 55px;
-        height: 25px;
+
+    .submenu {
+        display: none;
+        position: static;
+        min-width: 0;
+        padding: 0 0 0 1rem;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
     }
-    .dark_mode_label:after {
-        width: 20px;
-        height: 20px;
+
+    .submenu::before {
+        display: none;
     }
-    .dark_mode_input:checked + .dark_mode_label:after {
-        left: 50px;
-        transform: translateX(-100%);
-        top: calc(100% - 22px);
+
+    .has-sub.open .submenu {
+        display: block;
     }
-    .dark_mode_label:active:after {
-        width: 25px;
+}
+
+@media screen and (max-width: 420px) {
+    .brand-name {
+        font-size: 0.95rem;
     }
 }

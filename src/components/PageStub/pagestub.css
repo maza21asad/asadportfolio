@@ -1,0 +1,90 @@
+.stub {
+    max-width: 78rem;
+    min-height: 60vh;
+    margin: 0 auto;
+    padding: 4rem 1.25rem 6rem;
+}
+
+.stub-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--display);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.stub-eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+}
+
+.stub-title {
+    margin-top: 0.9rem;
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.02;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+.stub-note {
+    max-width: 60ch;
+    margin-top: 1.1rem;
+    line-height: 1.65;
+    color: var(--muted);
+}
+
+.stub-link {
+    display: inline-block;
+    margin-top: 1.6rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--display);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.stub-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+}
+
+.stub-card {
+    display: block;
+    padding: 1.6rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.3rem;
+    color: var(--fg);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.stub-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+}
+
+.stub-card h2 {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    text-transform: uppercase;
+}
+
+.stub-card p {
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+}

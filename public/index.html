@@ -2,12 +2,44 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="./LogoAsad.png" />
+    <link rel="icon" href="%PUBLIC_URL%/LogoAsad.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Asad Portfolio" />
-    <title>Asad Portfolio</title>
-    <link rel="stylesheet" href="./style.css" />
+    <meta name="theme-color" content="#1e1e1e" />
+    <meta
+      name="description"
+      content="Mohammed Asaduzzaman Asad is a game developer and software engineer from Chattogram, Bangladesh. Unity games, React and Shopify websites, marathons and photography."
+    />
+    <link rel="canonical" href="https://asadportfolio.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Asad Portfolio" />
+    <meta property="og:title" content="Asad | Game developer and software engineer" />
+    <meta
+      property="og:description"
+      content="Unity games, React and Shopify websites, marathons and photography."
+    />
+    <meta property="og:url" content="https://asadportfolio.vercel.app/" />
+    <meta property="og:image" content="https://asadportfolio.vercel.app/LogoAsad.png" />
+    <meta name="twitter:card" content="summary" />
+    <title>Asad | Game developer and software engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+    />
+    <script>
+      /* Picks the theme before the page paints, so there is no flash of the wrong colours. */
+      (function () {
+        var theme = "dark";
+        try {
+          var saved = localStorage.getItem("asad-theme");
+          if (saved === "light" || saved === "dark") {
+            theme = saved;
+          }
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
