@@ -13,6 +13,28 @@ function ScrollToTop() {
   return null;
 }
 
+const TITLES = {
+  "/": "Asad | Game developer and software engineer",
+  "/about": "About | Asad",
+  "/projects": "Projects | Asad",
+  "/activities": "Activities | Asad",
+  "/activities/events": "Events | Asad",
+  "/activities/running": "Running | Asad",
+  "/activities/certificates": "Certificates | Asad",
+  "/activities/photography": "Photography | Asad",
+  "/contact": "Contact | Asad",
+};
+
+// Each page gets its own browser tab title.
+function PageTitle() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const clean = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
+    document.title = TITLES[clean] || "Page not found | Asad";
+  }, [pathname]);
+  return null;
+}
+
 function Layout() {
   return (
     <div className="layout">
@@ -20,6 +42,7 @@ function Layout() {
         Skip to content
       </a>
       <ScrollToTop />
+      <PageTitle />
       <Navbar />
       <main id="main" className="layout-main">
         <Outlet />

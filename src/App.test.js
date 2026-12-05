@@ -68,6 +68,11 @@ test("about and every activities page open", () => {
   });
 });
 
+test("each page sets its own tab title", () => {
+  renderAt("/projects");
+  expect(document.title).toMatch(/^Projects/);
+});
+
 test("the theme button switches between dark and light", () => {
   document.documentElement.setAttribute("data-theme", "dark");
   renderAt("/");
